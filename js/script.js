@@ -1,4 +1,19 @@
 (function () {
+    // ── Theme Toggle ──
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+    });
+
     // ── Loader ──
     window.addEventListener('load', () => {
         document.getElementById('pageLoader').classList.add('hidden');
@@ -19,17 +34,17 @@
     document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
 
     // ── Lightbox ──
-    const lightbox   = document.getElementById('certLightbox');
-    const lbImg      = document.getElementById('lightboxImg');
-    const lbClose    = document.getElementById('lightboxClose');
-    const lbInner    = document.getElementById('lightboxInner');
+    const lightbox = document.getElementById('certLightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbClose = document.getElementById('lightboxClose');
+    const lbInner = document.getElementById('lightboxInner');
 
-    document.querySelectorAll('.cert-item[data-img]').forEach(item => {
+    document.querySelectorAll('.mini-book[data-img]').forEach(item => {
         item.addEventListener('click', function () {
-            const src   = this.dataset.img;
+            const src = this.dataset.img;
             const title = this.dataset.title || 'Certificate';
-            lbImg.src   = src;
-            lbImg.alt   = title;
+            lbImg.src = src;
+            lbImg.alt = title;
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
         });
