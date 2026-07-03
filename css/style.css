@@ -705,6 +705,182 @@ header {
 }
 .work-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
 
+/* ── About Section & Feature Cards ── */
+.about-section {
+    position: relative;
+    padding: 5rem 0 5.5rem;
+}
+
+.about-intro {
+    margin-bottom: 3rem;
+}
+
+.about-intro p {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.85;
+    padding: 1.8rem 2rem;
+    border-left: 3px solid var(--ocean);
+    background: rgba(0, 119, 182, 0.06);
+    border-radius: 0 12px 12px 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.feature-card {
+    --feature-color: #0077b6;
+    position: relative;
+    padding: 1.8rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform .3s cubic-bezier(.23,1,.32,1), 
+                border-color .3s ease,
+                box-shadow .3s ease,
+                background .3s ease;
+    cursor: pointer;
+}
+
+/* Gradient background on hover */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(var(--feature-color), 0.05) 0%,
+        rgba(var(--feature-color), 0.02) 100%
+    );
+    pointer-events: none;
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--feature-color);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.2),
+        0 0 1px rgba(var(--feature-color), 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: linear-gradient(
+        135deg,
+        rgba(var(--feature-color), 0.08),
+        rgba(var(--feature-color), 0.02)
+    );
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(var(--feature-color), 0.2);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        rgba(var(--feature-color), 0.15),
+        rgba(var(--feature-color), 0.08)
+    );
+    font-size: 1.8rem;
+    transition: transform .3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.feature-title {
+    font-family: var(--outfit);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+.feature-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-items li {
+    font-size: .95rem;
+    color: var(--text);
+    line-height: 1.6;
+    padding-left: .5rem;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.feature-items li:hover {
+    color: var(--feature-color);
+    transform: translateX(4px);
+}
+
+/* Color-coded feature cards */
+.feature-card[style*="--feature-color: #0077b6"] {
+    --feature-rgb: 0, 119, 182;
+}
+
+.feature-card[style*="--feature-color: #10b981"] {
+    --feature-rgb: 16, 185, 129;
+}
+
+.feature-card[style*="--feature-color: #f59e0b"] {
+    --feature-rgb: 245, 158, 11;
+}
+
+.feature-card[style*="--feature-color: #48cae4"] {
+    --feature-rgb: 72, 202, 228;
+}
+
+.feature-card[style*="--feature-color: #7c3aed"] {
+    --feature-rgb: 124, 58, 237;
+}
+
+.feature-card[style*="--feature-color: #ec4899"] {
+    --feature-rgb: 236, 72, 153;
+}
+
 /* ── CTA Section ── */
 .cta-section {
     position: relative;
