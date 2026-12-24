@@ -4,6 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Muhammad Gusti Kurniawan, S.Kom — Full Stack Web Developer &amp; IT Support. Experienced in SIMRS, BPJS integration, Mikrotik, and building modern web applications for real clients.">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1628">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f9ff">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Gusti Kurniawan — Portfolio">
+    <meta property="og:description" content="Full Stack Web Developer and IT Support — SIMRS, BPJS integration, Mikrotik, and modern web applications.">
+    <meta property="og:url" content="https://mgusti.github.io/profile/">
+    <meta property="og:image" content="https://mgusti.github.io/profile/img/profile.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Muhammad Gusti Kurniawan — Portfolio">
+    <meta name="twitter:description" content="Full Stack Web Developer and IT Support — SIMRS, BPJS integration, Mikrotik, and modern web applications.">
+    <meta name="twitter:image" content="https://mgusti.github.io/profile/img/profile.png">
+    <link rel="canonical" href="https://mgusti.github.io/profile/">
+
+    <!-- Favicon SVG inline (MGK monogram) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230077b6'/><stop offset='1' stop-color='%2348cae4'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='41' font-family='Arial' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'>MG</text></svg>">
+
     <title>Muhammad Gusti Kurniawan, S.Kom — Portfolio</title>
 
     <!-- Google Fonts -->
@@ -16,6 +34,12 @@
 </head>
 <body>
 
+    <!-- Skip link (accessibility) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
     <!-- ───── Loader ───── -->
     <div class="loader" id="pageLoader">
         <div class="loader-content">
@@ -24,8 +48,9 @@
         </div>
     </div>
 
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
     <div class="wrap">
 
@@ -44,10 +69,14 @@
         </header>
 
         <!-- ───── Hero ───── -->
+        <main id="main">
         <div class="hero">
+                <div class="hero-stars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
             <div class="hero-content">
                 <p class="hero-role reveal" style="--delay: 0.1s">Full Stack Web Developer</p>
-                <h1 class="hero-name reveal" style="--delay: 0.2s">Muhammad Gusti Kurniawan<span class="hero-degree"></span>, S.Kom</span></h1>
+                <h1 class="hero-name reveal" style="--delay: 0.2s">Muhammad Gusti Kurniawan<span class="hero-degree">, S.Kom</span></h1>
 
                 <p class="hero-subtitle reveal" style="--delay: 0.35s">
                     Designing, developing, and deploying clean and modern web architectures.
@@ -81,6 +110,14 @@
             </div>
         </div>
 
+        <!-- Tech Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group"><span>JavaScript</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>Laravel</span><i>✦</i><span>Rust</span><i>✦</i><span>MySQL</span><i>✦</i><span>REST API</span><i>✦</i><span>Git</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux</span><i>✦</i></div>
+                <div class="marquee-group"><span>JavaScript</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>Laravel</span><i>✦</i><span>Rust</span><i>✦</i><span>MySQL</span><i>✦</i><span>REST API</span><i>✦</i><span>Git</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux</span><i>✦</i></div>
+            </div>
+        </div>
+
         <!-- ───── About Me ───── -->
         <section class="section about-section">
             <h2 class="section-title reveal" style="--delay: 0.1s">Hey There<em>.</em></h2>
@@ -102,6 +139,7 @@
                     </div>
                     <ul class="feature-items">
                         <li>🔧 Build solid web applications (mostly backend-focused)</li>
+                        <li>⚛️ Build interactive UIs with JavaScript &amp; React</li>
                         <li>⚡ Work with Laravel and modern web stacks for fast &amp; scalable solutions</li>
                         <li>🐛 Debug and fix things that break in production (my favorite! 😄)</li>
                     </ul>
@@ -152,6 +190,7 @@
                     </div>
                     <ul class="feature-items">
                         <li>📘 Laravel &amp; backend development</li>
+                        <li>⚛️ JavaScript &amp; React fundamentals</li>
                         <li>🔍 Debugging tricky issues (my jam!)</li>
                         <li>⚙️ Making systems more efficient &amp; robust</li>
                     </ul>
@@ -358,6 +397,8 @@
         </section>
 
         <!-- ───── Footer ───── -->
+        </main>
+
         <footer class="reveal" style="--delay: 0.3s">
             <p class="footer-copy">&copy; 2026 Muhammad Gusti Kurniawan, S.Kom. All rights reserved.</p>
             <p class="footer-meta">
